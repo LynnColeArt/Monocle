@@ -2,7 +2,7 @@ print('LOADED MONOCLE APP.PY')
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from typing import List, Optional
-import numpy as np
+import torch
 import base64
 from PIL import Image
 import io
@@ -12,7 +12,6 @@ from sentence_transformers import SentenceTransformer
 try:
     import open_clip
     clip_model, _, preprocess = open_clip.create_model_and_transforms('ViT-B-32', pretrained='laion2b_s34b_b79k')
-    import torch
     use_open_clip = True
 except ImportError:
     from transformers import CLIPProcessor, CLIPModel
@@ -71,7 +70,7 @@ def embed(req: EmbedRequest):
             else:
                 inputs = processor(images=img, return_tensors="pt")
                 with torch.no_grad():
-                    image_emb = clip_model.get_image_features(**inputs)
+                    image_emb = clip_model.get_image_features(**inputs).pooler_output
                 image_emb = image_emb.cpu().numpy().tolist()
             embeddings.extend(image_emb)
         except Exception as e:
@@ -117,7 +116,7 @@ def embed_image(req: EmbedRequest):
         else:
             inputs = processor(images=img, return_tensors="pt")
             with torch.no_grad():
-                image_emb = clip_model.get_image_features(**inputs)
+                image_emb = clip_model.get_image_features(**inputs).pooler_output
             image_emb = image_emb.cpu().numpy().tolist()[0]
             # No captioning available in transformers CLIP
             description = "Image embedding generated."
