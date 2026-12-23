@@ -64,14 +64,14 @@ apps/monocle/
 ---
 
 ## Development
-- Python 3.10+
+- Python 3.12 (tested)
 - See `requirements.txt` for dependencies.
+- Run `python -m unittest test_embeddings` from the repository root. The first run downloads model weights.
 - Service runs on port `8000` by default.
 
 ---
 
 ## Troubleshooting
-- If you see errors about `numpy` version incompatibility, ensure `requirements.txt` pins `numpy<2.0`.
 - For Docker issues, check volumes and network settings in `docker-compose.yml`.
 
 ---
