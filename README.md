@@ -78,7 +78,7 @@ apps/monocle/
 
 ## License
 
-> This prject happily is licensed under GPL3 - Fight the power!
+Monocle is licensed under the [MIT License](LICENSE.txt).
 ---
 
 ## Contact & Support
